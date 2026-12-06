@@ -1,0 +1,138 @@
+
+=== [2] IMPORT DATA ===
+   Hours_Studied  Attendance  ...  Gender Exam_Score
+0             23          84  ...    Male         67
+1             19          64  ...  Female         61
+2             24          98  ...    Male         74
+3             29          89  ...    Male         71
+4             19          92  ...  Female         70
+
+[5 rows x 20 columns]
+
+=== [3] BENTUK DATA ===
+Shape: (6607, 20)
+Hours_Studied                 int64
+Attendance                    int64
+Parental_Involvement            str
+Access_to_Resources             str
+Extracurricular_Activities      str
+Sleep_Hours                   int64
+Previous_Scores               int64
+Motivation_Level                str
+Internet_Access                 str
+Tutoring_Sessions             int64
+Family_Income                   str
+Teacher_Quality                 str
+School_Type                     str
+Peer_Influence                  str
+Physical_Activity             int64
+Learning_Disabilities           str
+Parental_Education_Level        str
+Distance_from_Home              str
+Gender                          str
+Exam_Score                    int64
+dtype: object
+
+=== [4] STATISTIK DESKRIPTIF ===
+                    count       mean        std   min   25%   50%   75%    max
+Hours_Studied      6607.0  19.975329   5.990594   1.0  16.0  20.0  24.0   44.0
+Attendance         6607.0  79.977448  11.547475  60.0  70.0  80.0  90.0  100.0
+Sleep_Hours        6607.0   7.029060   1.468120   4.0   6.0   7.0   8.0   10.0
+Previous_Scores    6607.0  75.070531  14.399784  50.0  63.0  75.0  88.0  100.0
+Tutoring_Sessions  6607.0   1.493719   1.230570   0.0   1.0   1.0   2.0    8.0
+Physical_Activity  6607.0   2.967610   1.031231   0.0   2.0   3.0   4.0    6.0
+Exam_Score         6607.0  67.235659   3.890456  55.0  65.0  67.0  69.0  101.0
+                           count unique          top  freq
+Parental_Involvement        6607      3       Medium  3362
+Access_to_Resources         6607      3       Medium  3319
+Extracurricular_Activities  6607      2          Yes  3938
+Motivation_Level            6607      3       Medium  3351
+Internet_Access             6607      2          Yes  6108
+Family_Income               6607      3          Low  2672
+Teacher_Quality             6529      3       Medium  3925
+School_Type                 6607      2       Public  4598
+Peer_Influence              6607      3     Positive  2638
+Learning_Disabilities       6607      2           No  5912
+Parental_Education_Level    6517      3  High School  3223
+Distance_from_Home          6540      3         Near  3884
+Gender                      6607      2         Male  3814
+
+=== [5] CEK NULL ===
+Teacher_Quality             78
+Parental_Education_Level    90
+Distance_from_Home          67
+dtype: int64
+
+=== [6] CEK OUTLIER (IQR) ===
+Hours_Studied       : 43 outlier
+Attendance          : 0 outlier
+Sleep_Hours         : 0 outlier
+Previous_Scores     : 0 outlier
+Tutoring_Sessions   : 430 outlier
+Physical_Activity   : 0 outlier
+Exam_Score          : 104 outlier
+
+Fitur kategorikal yang dipakai: ['Parental_Involvement', 'Access_to_Resources', 'Extracurricular_Activities', 'Motivation_Level', 'Internet_Access', 'Family_Income', 'Teacher_Quality', 'School_Type', 'Peer_Influence', 'Learning_Disabilities', 'Parental_Education_Level', 'Distance_from_Home', 'Gender']
+Sisa null setelah imputasi modus: 0
+
+=== [7] VISUAL FITUR ===
+
+=== [8] RELASI ANTAR FITUR ===
+
+=== [9] SEBARAN PER GENDER ===
+
+=== [10] ELBOW METHOD ===
+k= 1  cost=34912
+k= 2  cost=31006
+k= 3  cost=29859
+k= 4  cost=28510
+k= 5  cost=27355
+k= 6  cost=26942
+k= 7  cost=26288
+k= 8  cost=25803
+k= 9  cost=25453
+k=10  cost=24961
+k=2  silhouette(hamming)=0.0899
+k=3  silhouette(hamming)=0.0748
+k=4  silhouette(hamming)=0.0670
+k=5  silhouette(hamming)=0.0669
+k=6  silhouette(hamming)=0.0590
+k=7  silhouette(hamming)=0.0561
+
+=== [11] MEMBANGUN K-MODES ===
+Centroid (modus tiap cluster):
+Cluster                               0            1            2
+Parental_Involvement             Medium         High       Medium
+Access_to_Resources                High       Medium       Medium
+Extracurricular_Activities          Yes          Yes          Yes
+Motivation_Level                 Medium       Medium       Medium
+Internet_Access                     Yes          Yes          Yes
+Family_Income                    Medium       Medium          Low
+Teacher_Quality                  Medium       Medium       Medium
+School_Type                      Public      Private       Public
+Peer_Influence                 Positive     Positive      Neutral
+Learning_Disabilities                No           No           No
+Parental_Education_Level    High School  High School  High School
+Distance_from_Home                 Near         Near         Near
+Gender                           Female       Female         Male
+
+Jumlah anggota tiap cluster:
+0    2723
+1    1380
+2    2504
+Name: count, dtype: int64
+
+=== [12-13] VISUAL CLUSTER ===
+
+=== RATA-RATA FITUR NUMERIK PER CLUSTER ===
+         Hours_Studied  Attendance  ...  Physical_Activity  Exam_Score
+Cluster                             ...                               
+0                20.06       79.79  ...               2.95       67.44
+1                20.01       79.89  ...               2.99       67.66
+2                19.87       80.23  ...               2.97       66.78
+
+[3 rows x 7 columns]
+
+=== [14] SILHOUETTE SCORE ===
+Silhouette Score: 0.07483319472577327
+Cost K-Modes   : 29859.0
