@@ -3,3 +3,8 @@
 *.docx
 *.zip
 __pycache__/
+# dataset brain tumor 320 MB — unduh dari Kaggle, jangan di-commit
+dataset/archive/
+# model hasil training, bisa di-regenerate dari script
+*.keras
+.claude/
