@@ -1,5 +1,7 @@
 # 05 — Checklist
 
+> Gerbang bukan pengganti urutan T1–T12. Kerjakan tugas dulu, lalu centang gerbang yang sesuai sebelum lanjut.
+
 Centang di sini (atau salin ke issue GitHub). Tiap gerbang punya status; jangan lanjut ke tahap berikutnya sebelum gerbangnya lolos. Progres tugas (siapa ngerjain apa) ada di papan tugas `02_PEMBAGIAN_TUGAS.md`; checklist ini soal **kualitas teknis**, bukan pembagian kerja.
 
 | Gerbang | Status | Dicek oleh | Tanggal |
